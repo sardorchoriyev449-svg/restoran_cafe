@@ -1,0 +1,27 @@
+# Render Blueprint: ko'rsatish uchun bepul nusxa. Maxfiy qiymatlar Render panelida so'raladi, bu yerga yozilmaydi.
+services:
+  - type: web
+    name: kafe-demo
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node scripts/render.mjs
+    healthCheckPath: /naqsh
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: ORDERS_CHAT_VOHAS
+        sync: false
+      - key: ORDERS_CHAT_NAQSH
+        sync: false
+      - key: ORDERS_CHAT_GOSHT
+        sync: false

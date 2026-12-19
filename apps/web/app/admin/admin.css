@@ -1,0 +1,103 @@
+/* Admin panel: xotirjam betaraf fon, kafe rangi faqat kartochka boshida */
+.adm{--bg:#f4f1ec;--soft:#fff;--ink:#23201d;--mute:#6b645d;--act:#23201d;--act-on:#fff;--acc:#dcb970;--field:#23201d;--field2:#23201d;--on:#fff;--disp:var(--f-onest);--dw:600;
+  background:var(--bg);color:var(--ink);min-height:100svh}
+.adm main{padding-block:18px 60px}
+.adm h2{font-size:19px;font-weight:600;margin:26px 0 12px}
+.adm .center{text-align:center;padding:60px 16px;margin:0}
+.adm .btn{min-height:46px;border-radius:14px;padding:0 20px}
+.adm .btn.alt{background:#ebe6de;color:var(--ink)}
+.adm .btn.bad{background:none;color:#a3122a;box-shadow:inset 0 0 0 1.5px #a3122a}
+.adm .btn.armed{background:#a3122a;color:#fff}
+.adm fieldset{border:0;margin:0;padding:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .btn{flex:1}
+
+.login{max-width:380px;margin-inline:auto;padding:18vh 20px 40px}
+.login h1{font-size:28px;font-weight:600}
+
+.adm-top{position:sticky;top:0;z-index:20;background:var(--field);color:#fff}
+.adm-top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:16px;padding-block:8px}
+.adm-top nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.adm-top nav button{flex:none;min-height:46px;padding:0 15px;border-radius:12px;font-weight:500}
+.adm-top nav button[aria-current]{background:var(--acc);color:#23201d;font-weight:600}
+.adm-top nav b{display:inline-block;margin-left:7px;min-width:22px;padding:0 6px;border-radius:11px;background:#d62b3f;color:#fff;font-size:13px;line-height:22px;text-align:center}
+.adm-top .links{display:flex;gap:18px;font-size:15px}
+.adm-top .links>*{min-height:44px;display:flex;align-items:center;text-decoration:none;opacity:.85}
+
+.chips{display:flex;gap:8px;margin-bottom:16px}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;background:#fff;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--act);color:#fff}
+
+.adm .orders{padding-top:0}
+.adm .orders .who{display:grid;gap:2px;padding-top:12px;border-top:1px solid #e6e0d7}
+.adm .orders .who a{font-weight:600;margin-right:12px;padding-block:4px;display:inline-block}
+.adm .orders .say{background:#f7eccf;border-radius:12px;padding:8px 12px;margin-top:6px}
+.adm .orders .big{font-size:18px;font-weight:600}
+.adm .orders .badge{font-size:15px;padding:3px 12px;border-radius:999px;background:#e6e0d7}
+.adm .orders .new .badge{background:#d62b3f;color:#fff}
+.adm .orders .accepted .badge{background:#f2c56b}
+.adm .orders .ready .badge{background:#bfe3c4}
+
+.bar-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.bar-row .pick{flex:1 1 300px;max-width:520px}
+.adm .pick button{background:#fff;color:#23201d}
+.adm .pick button[aria-pressed=true]{background:var(--field);color:var(--on)}
+.card{background:#fff;border-radius:22px;padding:18px;margin-top:16px}
+.rows{list-style:none;display:grid;gap:8px}
+.card+.rows{margin-top:16px}
+.rows li{display:grid;grid-template-columns:60px 1fr auto auto;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:8px 12px 8px 8px}
+.rows img,.rows .ph{width:60px;height:60px;border-radius:12px;object-fit:cover;background:#e6e0d7}
+.rows .t{display:grid}
+.rows .t b{font-weight:600}
+.rows .t span{color:var(--mute);font-size:15px}
+.rows .off>img{filter:grayscale(1);opacity:.5}
+.rows form{grid-column:1/-1;padding:14px 4px 8px;border-top:1px solid #e6e0d7}
+.sw{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+.sw i{position:relative;width:46px;height:28px;border-radius:14px;background:#b9b1a7;transition:background .2s;flex:none}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-checked=true] i{background:#1f7a4d}
+.sw[aria-checked=true] i::after{transform:translateX(18px)}
+
+form.item{grid-template-columns:200px 1fr}
+form.item .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.item .fields textarea{min-height:90px}
+form.item .acts,form.item .err{grid-column:1/-1}
+.photo{position:relative;cursor:pointer}
+.photo img,.photo>span{width:100%;aspect-ratio:1.2;height:auto;border-radius:16px;object-fit:cover;background:#ebe6de;display:grid;place-items:center;color:var(--mute)}
+.photo em{font-style:normal;text-decoration:underline;text-align:center}
+.photo input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}
+.photo:focus-within{outline:3px solid var(--acc);border-radius:16px}
+
+.cafes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;align-items:start}
+.cafes .card{margin:0;padding:0 18px 18px;overflow:hidden}
+.cafes header{background:var(--field);color:var(--on);margin:0 -18px 12px;padding:18px}
+.cafes header .logo{font-size:25px}
+.cafes form{margin-top:4px}
+
+.place{display:grid;gap:10px;margin-top:8px;padding-top:16px;border-top:1px solid #e6e0d7}
+.place .say{background:#f7eccf;border-radius:12px;padding:8px 12px;font-size:15px}
+
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.totals section{background:var(--field);color:var(--on);border-radius:22px;padding:20px}
+.totals .logo{font-size:20px}
+.totals b{display:block;font-size:26px;font-weight:600;margin-top:14px}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 24px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid #efeae2}
+th{color:var(--mute);font-weight:500}
+th:nth-child(n+3),td:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+
+@media(max-width:760px){
+  .rows li{grid-template-columns:60px 1fr auto}
+  .rows .t{grid-column:2/-1}
+  .rows .sw{grid-column:1/3}
+  form.item,form.item .fields{grid-template-columns:1fr}
+  .photo{max-width:220px}
+  .adm .links{order:-1;width:100%;justify-content:flex-end;font-size:14px}
+  .adm .links>*{min-height:34px}
+  .adm-top nav{width:100%}
+  .adm-top nav button{flex:1 0 auto;padding:0 7px;font-size:14.5px}
+  .adm-top nav b{margin-left:4px;padding:0 5px;min-width:20px}
+  .bar-row .btn{flex:1 1 100%}
+  th,td{padding:10px 8px}
+}
