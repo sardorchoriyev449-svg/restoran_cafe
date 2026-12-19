@@ -8,7 +8,7 @@
     "dev": "concurrently -k -n api,web -c yellow,cyan \"npm run dev -w api\" \"node scripts/wait-api.mjs && npm run dev -w web\"",
     "build": "concurrently -n api,web \"npm run build -w api\" \"npm run build -w web\"",
     "start": "concurrently -k -n api,web -c yellow,cyan \"npm run start -w api\" \"node scripts/wait-api.mjs && npm run start -w web\"",
-    "test": "npm run test -w api",
+    "test": "npm run test -w api && npm run test -w web",
     "deploy": "node scripts/deploy.mjs"
   },
   "devDependencies": { "concurrently": "^10.1.0" }

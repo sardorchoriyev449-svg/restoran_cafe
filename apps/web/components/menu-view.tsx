@@ -18,21 +18,26 @@ export function Categories({ cats, cat, pick }: { cats: string[]; cat: string; p
   );
 }
 
-export function Dishes({ brand, items, cat, cart, change, open }: { brand: Brand; items: Item[]; cat: string; cart: Cart; change(id: string, by: number): void; open(id: string): void }) {
+/** "Hammasi" da har bir kategoriya o'z nomi bilan alohida turadi. `found` berilsa, faqat qidiruvda topilganlar chiqadi. */
+export function Dishes({ brand, items, cat, found, cart, change, open }: { brand: Brand; items: Item[]; cat: string; found?: Item[]; cart: Cart; change(id: string, by: number): void; open(id: string): void }) {
   const [broken, setBroken] = useState<Record<string, boolean>>({});
-  const list = cat === ALL ? items : items.filter((i) => i.cat === cat);
-  if (!list.length) return <p className="note">Menyu tez orada to‘ldiriladi.</p>;
+  const list = found ?? (cat === ALL ? items : items.filter((i) => i.cat === cat));
+  const groups: [string, Item[]][] = found ? [['', found]] : [...new Set(list.map((i) => i.cat))].map((c) => [c, list.filter((i) => i.cat === c)]);
+  if (!found && !list.length) return <p className="note">Menyu tez orada to‘ldiriladi.</p>;
   return (
     <>
       {!brand.open && <p className="closed" role="status"><b>{brand.closedNote}</b> {`${brand.name} hozir buyurtma olmayapti, menyuni ko‘rib turishingiz mumkin.`}</p>}
+      {groups.map(([name, part]) => (
+      <section key={name} className="group" aria-label={name || undefined}>
+      {name && <h2 className="sec">{name}</h2>}
       <div className="grid">
-        {list.map((i) => {
+        {part.map((i) => {
           const src = photoOf(i, items);
           return (
             <article className={i.stop ? 'dish off' : 'dish'} key={i.id}>
               <div className="img">{src && !broken[src] ? <img src={src} alt={i.name} loading="lazy" onError={() => setBroken((b) => ({ ...b, [src]: true }))} /> : <Ornament brand={i.brand} />}</div>
               <div className="info">
-                <h2><button type="button" className="open" aria-haspopup="dialog" onClick={() => open(i.id)}>{i.name}</button></h2>
+                <h3><button type="button" className="open" aria-haspopup="dialog" onClick={() => open(i.id)}>{i.name}</button></h3>
                 {i.descr && <p>{i.descr}</p>}
                 <div className="buy"><b>{money(i.price)}</b>
                   {i.stop ? <span>Tugagan</span> : !brand.open ? <span className="shut">Yopiq</span>
@@ -44,6 +49,8 @@ export function Dishes({ brand, items, cat, cart, change, open }: { brand: Brand
           );
         })}
       </div>
+      </section>
+      ))}
       {list.some((i) => i.sample) && <p className="note">Namuna menyu: taomlar, rasmlar va narxlar hali tasdiqlanmagan.</p>}
     </>
   );

@@ -1,10 +1,11 @@
 'use client';
 import { usePathname } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '@/lib/client';
 import { isWorking, tashkentHour } from '@/lib/format';
+import { search } from '@/lib/search';
 import { brandOf } from '@/lib/theme';
-import type { BrandKey, Placed, SiteData } from '@/lib/types';
+import type { BrandKey, Item, Placed, SiteData } from '@/lib/types';
 import { Lines, Logo, Medal, Ornament, Peshtoq } from './art';
 import { NeedAuth } from './auth';
 import { BookingForm } from './booking-form';
@@ -16,6 +17,7 @@ import { ALL, Categories, Dishes } from './menu-view';
 import { OrdersView } from './orders-view';
 import { ProfileView } from './profile-view';
 import { Promos } from './promos';
+import { Elsewhere, SearchBox } from './search';
 import { TabBar } from './tab-bar';
 import { useTelegram } from './telegram';
 
@@ -49,6 +51,14 @@ export function Site(first: { data: SiteData; hour: number }) {
   const { face, turns } = useSpin(key);
   const [picked, setCat] = useState(ALL), cat = cats.includes(picked) ? picked : ALL;
   const [fresh, setFresh] = useState<string | null>(null);
+  const [query, setQuery] = useState(''), asked = query.trim().length > 0;
+  const hits = useMemo(() => search(data.items, query), [data.items, query]);
+  const found = hits.filter((i) => i.brand === key), others = hits.filter((i) => i.brand !== key);
+  const main = useRef<HTMLElement>(null);
+  // Ro'yxat qisqarganda mijoz sahifa o'rtasida qolib ketmasin: natija boshidan ko'rinadi
+  const toStart = () => requestAnimationFrame(() => { const m = main.current; if (m && m.getBoundingClientRect().top < 120) m.scrollIntoView({ block: 'start', behavior: 'instant' }); });
+  const find = (q: string) => { setQuery(q); toStart(); };
+  const choose = (c: string) => { setCat(c); setQuery(''); toStart(); };
 
   const tap = (id: string, by: number) => { change(id, by); tg?.HapticFeedback?.impactOccurred('light'); };
   // Sahifa qayta yuklanmaydi: faqat manzil, rang va mazmun almashadi
@@ -59,6 +69,7 @@ export function Site(first: { data: SiteData; hour: number }) {
     scrollTo({ top: 0 });
     tg?.HapticFeedback?.impactOccurred('medium');
   };
+  const openElsewhere = (i: Item) => { pick(i.brand); dish.open(i.id); };
   const placed = (p: Placed) => { myTokens.add(p.token); setFresh(p.token); go('buyurtmalar'); };
   useEffect(() => { document.title = `${b.name}: ${TITLE[tab].toLowerCase()}`; }, [b.name, tab]);
 
@@ -83,7 +94,7 @@ export function Site(first: { data: SiteData; hour: number }) {
             </div>
             <Peshtoq brand={key} />
           </header>
-          <div className="bar"><div className="wrap">{cafes}<Categories key={key} cats={cats} cat={cat} pick={setCat} /></div></div>
+          <div className="bar shop"><div className="wrap">{cafes}<SearchBox value={query} onChange={find} /><Categories key={key} cats={cats} cat={asked ? '' : cat} pick={choose} /></div></div>
         </>
       ) : (
         <>
@@ -93,9 +104,11 @@ export function Site(first: { data: SiteData; hour: number }) {
         </>
       )}
 
-      <main className="wrap swap" key={`${tab}-${key}`}>
-        {tab === 'menyu' && cat === ALL && banners.length > 0 && <Promos list={banners} items={items} brand={key} open={dish.open} />}
-        {tab === 'menyu' && <Dishes brand={b} items={items} cat={cat} cart={cart} change={tap} open={dish.open} />}
+      <main ref={main} className="wrap swap" key={`${tab}-${key}`}>
+        {tab === 'menyu' && !asked && cat === ALL && banners.length > 0 && <Promos list={banners} items={items} brand={key} open={dish.open} />}
+        {tab === 'menyu' && asked && <p className="said" role="status">{found.length ? `${b.name}: ${found.length} ta taom topildi` : `${b.name} menyusida “${query.trim()}” topilmadi.`}{!hits.length && <button type="button" className="btn" onClick={() => find('')}>Hamma taomlarni ko‘rish</button>}</p>}
+        {tab === 'menyu' && <Dishes brand={b} items={items} cat={cat} found={asked ? found : undefined} cart={cart} change={tap} open={dish.open} />}
+        {tab === 'menyu' && asked && <Elsewhere list={others} all={data.items} brands={data.brands} open={openElsewhere} />}
         {tab === 'savat' && <CartView brand={b} hour={hour} items={items} chosen={chosen} cart={cart} total={total} change={tap}
           onPlaced={(p) => { clear(); placed(p); }} onError={refresh} toMenu={() => go('menyu')} />}
         {tab === 'buyurtmalar' && <OrdersView bot={data.bot} fresh={fresh} toMenu={() => go('menyu')} />}

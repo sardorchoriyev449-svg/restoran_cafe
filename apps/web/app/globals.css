@@ -92,6 +92,29 @@ svg,img{display:block}
 .cats button{flex:none;min-height:44px;padding:0 17px;border-radius:999px;font-weight:500;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--mute) 45%,transparent)}
 .cats button[aria-pressed=true]{background:var(--acc);color:var(--field2);box-shadow:none;font-weight:600}
 
+/* Qidiruv. Telefonda pastga surilganda kafelar qatori yashirinadi, qidiruv va kategoriyalar tepada qoladi */
+.find{position:relative;display:flex;align-items:center}
+.find svg{position:absolute;left:15px;width:21px;height:21px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.page .find input{width:100%;height:48px;padding:0 48px 0 45px;border:1.5px solid color-mix(in srgb,var(--mute) 45%,transparent);border-radius:14px;background:var(--bg);color:var(--ink)}
+.find input::placeholder{color:var(--mute);opacity:1}
+.page .find input:focus-visible{outline:2px solid var(--acc);outline-offset:0;border-color:transparent;border-radius:14px}
+.find button{position:absolute;right:2px;width:44px;height:44px;font-size:25px;line-height:1;color:var(--mute)}
+@media(min-width:761px){.shop .wrap{grid-template-columns:minmax(0,620px) minmax(0,1fr)}.shop .cats{grid-column:1/-1}}
+@media(max-width:760px){.bar.shop{top:-61px}}
+main{scroll-margin-top:124px}
+.sec{font:var(--dw) clamp(24px,2.8vw,32px)/1.2 var(--disp);margin-bottom:14px}
+[data-b=naqsh] .sec{font-weight:400}
+[data-b=gosht] .sec{font-size:clamp(18px,2.2vw,25px)}
+.group+.group,.else{margin-top:clamp(30px,4vw,46px)}
+.said{display:grid;justify-items:start;gap:14px;margin-bottom:14px;font-weight:500}
+.else ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:10px}
+.else li button{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:14px;width:100%;padding:8px 16px 8px 8px;border-radius:18px;background:var(--soft);text-align:left}
+.else img,.else .orn{width:72px;height:60px;border-radius:12px;object-fit:cover}
+.else b,.else small{display:block}
+.else b{font-weight:600;line-height:1.25}
+.else small{color:var(--mute);font-size:14px}
+.else em{font-style:normal;font-weight:600;white-space:nowrap}
+
 .head{background:var(--field);color:var(--on)}
 .head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px}
 .head h1{font:var(--dw) clamp(26px,4vw,38px)/1.1 var(--disp)}
@@ -128,7 +151,7 @@ main{padding-block:18px 124px}
 .dish .img .orn{height:100%}
 @media(hover:hover){.dish:hover .img img{transform:scale(1.05)}}
 .dish .info{display:flex;flex-direction:column;flex:1;padding:12px 14px 14px}
-.dish h2{font-size:17px;font-weight:600;line-height:1.25}
+.dish h3{font-size:17px;font-weight:600;line-height:1.25}
 .dish p{color:var(--mute);font-size:14px;line-height:1.35;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dish .buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px;min-height:56px}
 .dish b{font-size:16px;font-weight:600;white-space:nowrap}
@@ -298,7 +321,7 @@ input[readonly]{background:var(--soft)!important;color:inherit!important}
   .band i.gosht{background-size:36px 54px}
   .dish{border-radius:22px}
   .dish .info{padding:10px 12px 12px}
-  .dish h2{font-size:16px}
+  .dish h3{font-size:16px}
   .dish b{font-size:15px}
   .dish .buy{column-gap:4px}
   .shut{font-size:12.5px;padding:2px 7px}
